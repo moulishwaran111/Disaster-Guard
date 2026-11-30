@@ -375,9 +375,20 @@ let overlay = document.createElement('div');
 overlay.className = 'sidebar-overlay';
 document.body.appendChild(overlay);
 
+const sidebarToggleBtn = document.getElementById('sidebar-toggle');
+
 function toggleSidebar() {
-    sidebar.classList.toggle('open');
-    overlay.classList.toggle('active');
+    const isOpen = sidebar.classList.toggle('open');
+    overlay.classList.toggle('active', isOpen);
+    document.body.style.overflow = (isOpen && window.innerWidth <= 1024) ? 'hidden' : '';
+}
+
+function closeSidebar() {
+    if (sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
 }
 
 // ── Event Listeners ──────────────────────────
@@ -392,7 +403,7 @@ chatForm.addEventListener('submit', (e) => {
     }
 });
 
-// Enter to send (shift+enter for newline is not needed for single-line input)
+// Enter to send
 messageInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -408,9 +419,12 @@ disasterTypeSelect.addEventListener('change', (e) => {
     }
 });
 
-// Quick action buttons
+// Quick action buttons (auto-close sidebar on mobile/tablet)
 document.querySelectorAll('.quick-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) {
+            closeSidebar();
+        }
         const query = btn.dataset.query;
         const disaster = currentDisasterType !== 'general' ? ` for ${currentDisasterType}` : '';
         sendMessage(query + disaster);
@@ -429,9 +443,27 @@ alertClose.addEventListener('click', () => {
     alertBanner.classList.add('hidden');
 });
 
-// Mobile menu
+// Mobile menu & sidebar close controls
 mobileMenuBtn.addEventListener('click', toggleSidebar);
-overlay.addEventListener('click', toggleSidebar);
+overlay.addEventListener('click', closeSidebar);
+if (sidebarToggleBtn) {
+    sidebarToggleBtn.addEventListener('click', closeSidebar);
+}
+
+// Close sidebar on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeSidebar();
+    }
+});
+
+// Keep chat scrolled on window resize / mobile keyboard pop-up
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024) {
+        closeSidebar();
+    }
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+});
 
 // ── Initialize ───────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
