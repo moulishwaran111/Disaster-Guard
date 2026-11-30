@@ -82,17 +82,25 @@ if not FRONTEND_DIR.exists():
     FRONTEND_DIR = Path(__file__).parent.parent / "public"
 
 # Mount static assets if directory exists
-if (FRONTEND_DIR / "css").exists() and (FRONTEND_DIR / "js").exists():
-    app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="css")
-    app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="js")
+for candidate in [Path(__file__).parent, FRONTEND_DIR, Path(__file__).parent.parent]:
+    if (candidate / "css").exists() and (candidate / "js").exists():
+        app.mount("/css", StaticFiles(directory=str(candidate / "css")), name="css")
+        app.mount("/js", StaticFiles(directory=str(candidate / "js")), name="js")
+        break
 
 
 @app.get("/")
 async def serve_index():
     """Serve the main frontend page or API status."""
-    index_file = FRONTEND_DIR / "index.html"
-    if index_file.exists():
-        return FileResponse(str(index_file))
+    candidate_paths = [
+        Path(__file__).parent / "index.html",
+        Path(__file__).parent.parent / "index.html",
+        Path(__file__).parent.parent / "frontend" / "index.html",
+        Path(__file__).parent.parent / "public" / "index.html",
+    ]
+    for p in candidate_paths:
+        if p.exists():
+            return FileResponse(str(p), media_type="text/html")
     return {"status": "ok", "service": "DisasterGuard AI API", "version": "2.0.0"}
 
 

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Disaster Information Chatbot — Real-time disaster updates, emergency contacts, safety guidelines, and relief information for floods, earthquakes, cyclones, and fires.">
+    <title>DisasterGuard AI — Emergency Information Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-disaster="general">
+
+    <!-- ── Emergency Alert Banner ── -->
+    <div id="alert-banner" class="alert-banner hidden">
+        <div class="alert-content">
+            <span class="alert-icon">⚠️</span>
+            <span id="alert-text">No active alerts</span>
+            <button id="alert-close" class="alert-close" aria-label="Close alert">&times;</button>
+        </div>
+    </div>
+
+    <!-- ── Main Layout ── -->
+    <div class="app-layout">
+
+        <!-- ── Sidebar ── -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <div class="logo-text">
+                        <h1>DisasterGuard</h1>
+                        <span class="logo-subtitle">AI Emergency Assistant</span>
+                    </div>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+            </div>
+
+            <!-- Disaster Type Selector -->
+            <div class="disaster-selector">
+                <label for="disaster-type">Active Disaster Type</label>
+                <select id="disaster-type">
+                    <option value="general">🌍 General</option>
+                    <option value="flood">🌊 Flood</option>
+                    <option value="earthquake">🏚️ Earthquake</option>
+                    <option value="cyclone">🌀 Cyclone</option>
+                    <option value="fire">🔥 Fire</option>
+                </select>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <button class="quick-btn" data-query="Safety tips" id="btn-safety">
+                        <span class="quick-icon">🛡️</span>
+                        <span>Safety</span>
+                    </button>
+                    <button class="quick-btn" data-query="Emergency contacts" id="btn-contacts">
+                        <span class="quick-icon">📞</span>
+                        <span>Contacts</span>
+                    </button>
+                    <button class="quick-btn" data-query="First aid" id="btn-firstaid">
+                        <span class="quick-icon">🩹</span>
+                        <span>First Aid</span>
+                    </button>
+                    <button class="quick-btn" data-query="Relief information" id="btn-relief">
+                        <span class="quick-icon">🏕️</span>
+                        <span>Relief</span>
+                    </button>
+                    <button class="quick-btn" data-query="Evacuation procedures" id="btn-evacuation">
+                        <span class="quick-icon">🚨</span>
+                        <span>Evacuate</span>
+                    </button>
+                    <button class="quick-btn" data-query="Current weather alerts" id="btn-weather">
+                        <span class="quick-icon">🌤️</span>
+                        <span>Weather</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Disaster Feed -->
+            <div class="live-feed">
+                <div class="feed-header">
+                    <h3>🔴 Live Alerts</h3>
+                    <button id="refresh-feed" class="refresh-btn" aria-label="Refresh feed">↻</button>
+                </div>
+                <div id="feed-list" class="feed-list">
+                    <div class="feed-loading">
+                        <div class="spinner"></div>
+                        <span>Loading live data...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Numbers -->
+            <div class="emergency-numbers">
+                <h3>🆘 Emergency Numbers</h3>
+                <div class="number-grid">
+                    <a href="tel:112" class="emergency-num" id="emergency-112">
+                        <span class="num-value">112</span>
+                        <span class="num-label">National Emergency</span>
+                    </a>
+                    <a href="tel:1078" class="emergency-num" id="emergency-1078">
+                        <span class="num-value">1078</span>
+                        <span class="num-label">NDRF</span>
+                    </a>
+                    <a href="tel:101" class="emergency-num" id="emergency-101">
+                        <span class="num-value">101</span>
+                        <span class="num-label">Fire</span>
+                    </a>
+                    <a href="tel:102" class="emergency-num" id="emergency-102">
+                        <span class="num-value">102</span>
+                        <span class="num-label">Ambulance</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── Chat Area ── -->
+        <main class="chat-area">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <button id="mobile-menu" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+                <div class="chat-header-info">
+                    <div class="bot-avatar-sm">🛡️</div>
+                    <div>
+                        <h2>DisasterGuard AI</h2>
+                        <span id="connection-status" class="status-indicator">
+                            <span class="status-dot"></span>
+                            Connecting...
+                        </span>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <span id="disaster-badge" class="disaster-badge">🌍 General</span>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will be injected here -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typing-indicator" class="typing-indicator hidden">
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="typing-text">DisasterGuard is thinking...</span>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+                <div id="suggestions" class="suggestions">
+                    <!-- Dynamic suggestions -->
+                </div>
+                <form id="chat-form" class="chat-form">
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="message-input"
+                            placeholder="Ask about disaster safety, contacts, first aid..."
+                            autocomplete="off"
+                            aria-label="Chat message"
+                        >
+                        <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
