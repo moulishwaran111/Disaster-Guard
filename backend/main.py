@@ -78,17 +78,22 @@ app.add_middleware(
 
 # ── Frontend Static Files ─────────────────────
 FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
+if not FRONTEND_DIR.exists():
+    FRONTEND_DIR = Path(__file__).parent.parent / "public"
 
-# Mount static assets if directory exists (local running)
+# Mount static assets if directory exists
 if (FRONTEND_DIR / "css").exists() and (FRONTEND_DIR / "js").exists():
     app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="css")
     app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="js")
 
-if (FRONTEND_DIR / "index.html").exists():
-    @app.get("/")
-    async def serve_index():
-        """Serve the main frontend page."""
-        return FileResponse(str(FRONTEND_DIR / "index.html"))
+
+@app.get("/")
+async def serve_index():
+    """Serve the main frontend page or API status."""
+    index_file = FRONTEND_DIR / "index.html"
+    if index_file.exists():
+        return FileResponse(str(index_file))
+    return {"status": "ok", "service": "DisasterGuard AI API", "version": "2.0.0"}
 
 
 # ── REST API Endpoints ────────────────────────
