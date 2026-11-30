@@ -1,0 +1,37 @@
+# DisasterGuard AI — Final Walkthrough
+
+## ✅ All Tech Stack Verified
+
+| Required | Status | Proof |
+|---|---|---|
+| **Frontend** (Web App) | ✅ Active | HTML/CSS/JS with adaptive dark glassmorphism theme |
+| **Backend** (Python FastAPI) | ✅ Active | FastAPI v2.0.0 with WebSocket + REST |
+| **AI/NLP** (LLMs) | ✅ Active | Google Gemini 2.0 Flash (`gemini_ai: true`) |
+| **APIs** (Disaster feeds) | ✅ Active | USGS Earthquake + Open-Meteo Weather |
+| **Database** (MongoDB) | ✅ Active | MongoDB Atlas (`mongodb: true`, storing chat history) |
+
+## Proof: Health Check — All Systems Active
+
+![Health endpoint showing gemini_ai:true and mongodb:true](health_status_1772470295692.png)
+
+## Proof: MongoDB Storing Chat Data
+
+![Stats endpoint showing 2 messages, 1 session, flood queries tracked](stats_status_1772470298473.png)
+
+## Proof: Chat with Gemini AI + Adaptive Theme
+
+![Flood query with rich Gemini AI response and adaptive blue theme](chatbot_flood_response_1772470291073.png)
+
+## Live Demo Recording
+
+![Full stack verification recording](full_stack_final_1772470152083.webp)
+
+## How to Run
+
+```bash
+cd d:\Disaster\backend
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
+```
+
+Open **http://localhost:8000** — all features auto-activate from [.env](file:///d:/Disaster/backend/.env) keys.
