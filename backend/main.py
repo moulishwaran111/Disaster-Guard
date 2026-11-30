@@ -79,15 +79,16 @@ app.add_middleware(
 # ── Frontend Static Files ─────────────────────
 FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
 
-# Mount static assets
-app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="css")
-app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="js")
+# Mount static assets if directory exists (local running)
+if (FRONTEND_DIR / "css").exists() and (FRONTEND_DIR / "js").exists():
+    app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="css")
+    app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="js")
 
-
-@app.get("/")
-async def serve_index():
-    """Serve the main frontend page."""
-    return FileResponse(str(FRONTEND_DIR / "index.html"))
+if (FRONTEND_DIR / "index.html").exists():
+    @app.get("/")
+    async def serve_index():
+        """Serve the main frontend page."""
+        return FileResponse(str(FRONTEND_DIR / "index.html"))
 
 
 # ── REST API Endpoints ────────────────────────
